@@ -205,4 +205,4 @@ def my_new_tool(param1: str, param2: int = 10) -> str:
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
