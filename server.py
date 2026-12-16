@@ -48,6 +48,10 @@ audit_logger.setLevel(logging.INFO)
 _fh = logging.FileHandler(LOG_FILE)
 _fh.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
 audit_logger.addHandler(_fh)
+audit_logger.propagate = False  # keep audit entries out of stderr; the file handler owns them
+
+# The MCP SDK logs every tool call at INFO to stderr, which duplicates the audit log.
+logging.getLogger("mcp").setLevel(logging.WARNING)
 
 
 def audit(tool_name: str, params: dict, result_summary: str = ""):
